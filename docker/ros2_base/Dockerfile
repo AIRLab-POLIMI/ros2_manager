@@ -2,7 +2,7 @@
 ARG ROS2_DISTRO=${ROS2_DISTRO}
 
 # Use the publicly available ROS image (using ROS 2 Humble if not specified by the user)
-FROM osrf/ros:${ROS2_DISTRO:-humble}-desktop
+FROM arm64v8/ros:${ROS2_DISTRO:-humble}
 
 # Set the default shell to be used for "RUN" Docker commands
 SHELL ["/bin/bash", "-c"]
