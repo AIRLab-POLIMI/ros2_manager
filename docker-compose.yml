@@ -22,21 +22,13 @@ services:
       ROS2_WS_NAME: ${ROS2_WS_NAME}
       ROS2_WS_PATH: /home/${USER_NAME}/${PROJECT_NAME}/${ROS2_WS_NAME}
       RMW_IMPLEMENTATION: rmw_cyclonedds_cpp
-      NVIDIA_DRIVER_CAPABILITIES: "all"
+      NVIDIA_DRIVER_CAPABILITIES: all
     volumes:
       - /tmp/.X11-unix/:/tmp/.X11-unix/
       - ./workspaces/${ROS2_WS_NAME}:/home/${USER_NAME}/${PROJECT_NAME}/${ROS2_WS_NAME}
       - ./.vscode:/home/${USER_NAME}/${PROJECT_NAME}/.vscode
     working_dir: /home/${USER_NAME}/${PROJECT_NAME}/${ROS2_WS_NAME}
-    devices:
-      - /dev/dri:/dev/dri
+    gpus: all
     stop_grace_period: 2s
-    deploy:
-      resources:
-        reservations:
-          devices:
-            - driver: nvidia
-              count: all
-              capabilities: [ gpu ]
     # Quick (but not secure) way to access hardware devices - disabled by default
     # privileged: true
